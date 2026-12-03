@@ -22,6 +22,7 @@
 */
 
 #include "config.h"
+#include "peripherals/nic/vault_gate.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -161,6 +162,9 @@ is_debugger_enabled()
 int
 debugger_trap( void )
 {
+#ifdef BUILD_SPECTRANET
+    vault_gate_invalidate();
+#endif
     if (gdbserver_debugging_enabled) {
         return gdbserver_activate();
     } else {

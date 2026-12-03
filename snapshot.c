@@ -23,6 +23,9 @@
 */
 
 #include "config.h"
+#ifdef BUILD_SPECTRANET
+#include "peripherals/nic/vault_gate.h"
+#endif
 
 #include "libspectrum.h"
 
@@ -88,6 +91,9 @@ snapshot_copy_from( libspectrum_snap *snap )
   int error;
   libspectrum_machine machine;
 
+#ifdef BUILD_SPECTRANET
+  vault_gate_invalidate();
+#endif
   /* Restored source state/time is not a continuation of consumed audio. */
   sound_suspend_subframe();
   periph_disable_optional();

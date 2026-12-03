@@ -344,8 +344,8 @@ keyboard_register_startup( void )
                             keyboard_end, NULL );
 }
 
-libspectrum_byte
-keyboard_read( libspectrum_byte porth )
+static libspectrum_byte
+read_rows( libspectrum_byte porth, int include_synthetic )
 {
   libspectrum_byte data = 0xff; int i;
 
@@ -354,6 +354,7 @@ keyboard_read( libspectrum_byte porth )
 
     if( !( porth & 0x01 ) ) {
       data &= keyboard_return_values[i];
+      if( !include_synthetic ) continue;
       for( source = 0; source < KEYBOARD_SYNTHETIC_SOURCE_COUNT; source++ )
         data &= keyboard_synthetic_values[source][i];
     }
@@ -361,6 +362,18 @@ keyboard_read( libspectrum_byte porth )
 
   return data;
 
+}
+
+libspectrum_byte
+keyboard_read( libspectrum_byte porth )
+{
+  return read_rows( porth, 1 );
+}
+
+libspectrum_byte
+keyboard_read_physical( libspectrum_byte porth )
+{
+  return read_rows( porth, 0 );
 }
 
 void
